@@ -9,12 +9,13 @@ import scala.jdk.CollectionConverters.MapHasAsJava
 object SyncS3Settings {
 
   /** extracts the job definition source as s3 settings */
-  def sourceConfig(d: JobDefinition): S3Settings = {
+  def sourceConfig(d: JobDefinition, isHugeFile: Boolean = false): S3Settings = {
     buildS3Settings(d.sourceKey.toOption.get,
                     d.sourceSecret.toOption.get,
                     d.sourceRegion.toOption.get,
                     d.sourceEndpoint.toOption,
-                    d.sourcePathStyle.toOption.getOrElse(false))
+                    d.sourcePathStyle.toOption.getOrElse(false),
+                    isHugeFile)
   }
 
   /** extracts the job definition target as s3 settings */

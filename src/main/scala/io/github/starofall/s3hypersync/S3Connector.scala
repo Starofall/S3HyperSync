@@ -20,9 +20,11 @@ object S3Connector extends Logger {
                fileSize: Long)
               (implicit actorSystem: ActorSystem,
                statistics:           SyncStatistics): Future[Any] = {
+    // For large files, use disk buffering for the source stream to prevent OutOfMemoryError
+    val isHugeFile = fileSize >= job.putCutoffSize.toOption.getOrElse(52428800)
     val s3Source: Source[ByteString, Future[ObjectMetadata]] = S3
       .getObject(job.sourceBucket.toOption.get, sKey)
-      .withAttributes(S3Attributes.settings(SyncS3Settings.sourceConfig(job)))
+      .withAttributes(S3Attributes.settings(SyncS3Settings.sourceConfig(job, isHugeFile)))
 
     val storageString = {
       job.storageTier.getOrElse("STANDARD") match {
