@@ -6,7 +6,7 @@ lazy val root = (project in file("."))
   .settings(
     name := "S3HyperSync",
     organization := "io.github.starofall",
-    version := "0.1.6",
+    version := "0.1.7",
     scalaVersion := "2.13.16",
     assembly / assemblyMergeStrategy := {
       case x if x.contains("META-INF") && x.contains("module-info.class") => MergeStrategy.discard

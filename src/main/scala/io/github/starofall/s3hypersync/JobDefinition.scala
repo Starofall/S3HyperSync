@@ -4,7 +4,7 @@ import org.rogach.scallop.{ScallopConf, ScallopOption}
 
 /** CLI parser and config */
 class JobDefinition(arguments: Seq[String]) extends ScallopConf(arguments) {
-  version("S3HyperSync.jar 0.1.5")
+  version("S3HyperSync.jar 0.1.7")
   noshort = true
   banner(
     """Usage: java -jar S3HyperSync.jar [OPTIONS]
